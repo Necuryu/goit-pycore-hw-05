@@ -34,8 +34,6 @@ def change_contact(args, contacts):
 @input_error
 def show_phone(args, contacts):
     name = args[0]
-    if name not in contacts:
-        return "Contact not found."
     return contacts[name]
 
 
@@ -50,6 +48,9 @@ def main():
     print("Welcome to the assistant bot!")
     while True:
         user_input = input("Enter a command: ")
+        if not user_input.strip():
+            print("Invalid command.")
+            continue
         command, *args = parse_input(user_input)
 
         if command in ["close", "exit"]:

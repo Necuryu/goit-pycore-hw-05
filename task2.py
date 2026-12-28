@@ -6,7 +6,7 @@ text = "20.12 or 20.2and 12.28 . 333. and 2.9 or 0.2 and 2 or4.4 and 5.5."
 
 def generate_numbers(text: str):
     # шукаємо число з плаваючою точкою
-    pattern = r"(?<!\S)\d+\.\d+(?=\.?(?:\s|$))"
+    pattern = r"\b\d+\.\d+\b"
     for match in re.finditer(pattern, text):
         yield float(match.group())
 
